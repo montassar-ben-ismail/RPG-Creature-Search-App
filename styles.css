@@ -1,0 +1,217 @@
+
+/* ------------------------------
+   Reset & base
+------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: #222;
+  background: #fafafa;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* ------------------------------
+   Header text
+------------------------------ */
+p:first-of-type {
+  margin: 16px 0 8px;
+  font-weight: 600;
+}
+.center{
+  text-align:center;
+}
+
+/* ------------------------------
+   Search container
+------------------------------ */
+#search-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+#search-input {
+  flex: 1;
+  min-width: 180px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#search-input:focus {
+  border-color: #0078d4;
+  box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+}
+
+#search-button {
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  background: #0078d4;          /* bleu Microsoft */
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+
+#search-button:hover {
+  background: #0a67b1;
+}
+
+#search-button:active {
+  transform: translateY(1px);
+}
+
+/* ------------------------------
+   Result container
+------------------------------ */
+#resultContainer {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+}
+
+/* Nom + ID en ligne */
+#resultContainer > p:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0 0 6px 0;
+}
+
+#creature-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#creature-id {
+  color: #666;
+  font-weight: 500;
+}
+
+/* Info texte (poids, taille) */
+#resultContainer > p {
+  margin: 6px 0;
+}
+
+/* ------------------------------
+   Types (un seul élément, style badge)
+------------------------------ */
+#types {
+  margin: 12px 0 8px;
+  display: block;       /* conteneur */
+}
+
+/* Style pour tout enfant direct (le badge type FIRE) */
+#types > * {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111;
+  background: #ffeb3b; /* jaune lisible */
+  border: 1px solid #f4d03f;
+  /* largeur/hauteur contrôlées par le contenu ; ne pas forcer 5px */
+}
+
+/* Si tu veux centraliser le badge */
+#types {
+  /* text-align: left; */
+}
+
+/* ------------------------------
+   Description (“special”)
+------------------------------ */
+#creature-description {
+  margin: 12px 0 16px;
+}
+
+#creature-description p:first-child {
+  margin: 0 0 4px 0;
+  font-weight: 700;       /* special.name */
+}
+
+#creature-description p:last-child {
+  margin: 0;
+  color: #333;            /* special.description */
+}
+
+/* ------------------------------
+   Stats table
+------------------------------ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+thead th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid #ddd;
+  background: #f6f8fa;
+  font-weight: 700;
+}
+
+tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background: #f9fbff;
+}
+
+/* Colonne label (“HP:”, “Attack:”, etc.) */
+tbody td:first-child {
+  width: 160px;
+  color: #555;
+  font-weight: 600;
+}
+
+/* Valeurs */
+tbody td:last-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+/* ------------------------------
+   Responsiveness
+------------------------------ */
+@media (max-width: 540px) {
+  #search-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #search-button {
+    width: 100%;
+  }
+
+  tbody td:first-child {
+    width: 120px;
+  }
+}
